@@ -6,8 +6,10 @@
     "deploy-production": "npm run build && firebase deploy -P production --token $FIREBASE_TOKEN",
     "deploy-staging:ci": "npm run build && firebase deploy -P staging --token $FIREBASE_TOKEN",
     "deploy-staging": "npm run build && firebase deploy -P staging",
-    "dev": "parcel src/index.html",
-    "build": "parcel build src/index.html",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
     "review": "elm-review --fix-all",
     "review:check": "elm-review",
     "test": "elm-test"
@@ -22,19 +24,22 @@
     "url": "https://github.com/andrewMacmurray/seeds-game/issues"
   },
   "homepage": "https://github.com/andrewMacmurray/seeds-game#readme",
+  "type": "module",
   "devDependencies": {
-    "@types/howler": "^2.2.2",
+    "@types/howler": "^2.2.13",
     "elm": "^0.19.1-5",
-    "elm-format": "^0.8.5",
-    "elm-hot": "^1.1.6",
-    "elm-live": "^4.0.2",
-    "elm-review": "^2.5.1",
-    "elm-test": "^0.19.1-revision7",
+    "elm-format": "^0.8.8",
+    "elm-review": "^2.13.5",
+    "elm-test": "0.19.1-revision17",
     "firebase-tools": "^9.11.0",
-    "howler": "^2.2.1",
-    "node-elm-compiler": "^5.0.6",
-    "parcel-bundler": "^1.9.4",
+    "howler": "^2.2.4",
     "pepjs": "^0.5.3",
-    "typescript": "^3.9.9"
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vite-plugin-elm": "^3.1.0"
+  },
+  "allowScripts": {
+    "elm@0.19.1-6": true,
+    "elm-format@0.8.8": true
   }
 }

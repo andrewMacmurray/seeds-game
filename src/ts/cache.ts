@@ -30,9 +30,9 @@ export function clear() {
   localStorage.clear();
 }
 
-function safeParse(JSONstring) {
+function safeParse(JSONstring: string | null) {
   try {
-    return JSON.parse(JSONstring);
+    return JSONstring ? JSON.parse(JSONstring) : null;
   } catch (e) {
     return null;
   }

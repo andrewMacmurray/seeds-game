@@ -1,6 +1,6 @@
 import "pepjs";
 import * as Cheats from "./ts/cheats";
-import { Elm } from "./elm/Main";
+import { Elm } from "./elm/Main.elm";
 import * as Cache from "./ts/cache";
 import * as Audio from "./ts/audio";
 import * as Scroll from "./ts/scroll";
