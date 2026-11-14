@@ -92,7 +92,7 @@ isValidStandardMove move board =
 
 isFirstMove : Board -> Bool
 isFirstMove =
-    Board.activeMoves >> List.length >> (==) 0
+    Board.activeMoves >> List.isEmpty
 
 
 isNotWall : Move -> Bool

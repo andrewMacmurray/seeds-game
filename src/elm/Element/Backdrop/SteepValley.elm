@@ -97,8 +97,7 @@ shape_ options =
     List.range 0 (maxHills - 1)
         |> List.map (cycleColors options)
         |> List.indexedMap toHillConfig
-        |> List.map (toHillPair options)
-        |> List.concat
+        |> List.concatMap (toHillPair options)
         |> List.reverse
         |> Shape.group
         |> Shape.moveUp 50

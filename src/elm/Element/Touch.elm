@@ -77,7 +77,7 @@ alwaysStop x =
 
 tagPosition : (Point -> msg) -> Decoder msg
 tagPosition msg =
-    pointerDecoder |> Json.andThen (Json.succeed << msg)
+    pointerDecoder |> Json.map msg
 
 
 pointerDecoder : Decoder Point

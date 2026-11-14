@@ -11,8 +11,8 @@ import Game.Board as Board exposing (Board)
 import Game.Board.Block as Block
 import Game.Board.Coord exposing (Coord)
 import Game.Board.Move as Move exposing (Move)
-import Game.Board.Tile exposing (State(..), Tile(..))
-import Game.Level.Tile as Tile exposing (Probability(..))
+import Game.Board.Tile exposing (Tile(..))
+import Game.Level.Tile as Tile
 import Random exposing (Generator)
 import Seed exposing (Seed)
 

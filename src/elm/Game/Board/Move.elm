@@ -100,8 +100,7 @@ areNeighbours move2 move1 =
     , Coord.isAbove
     , Coord.isBelow
     ]
-        |> List.map checkCoords
-        |> List.any identity
+        |> List.any checkCoords
 
 
 

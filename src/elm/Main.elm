@@ -659,8 +659,8 @@ updateLivesSubscription model =
 sceneSubscriptions : Model -> Sub Msg
 sceneSubscriptions model =
     case model.scene of
-        Title titleModel ->
-            Sub.map TitleMsg (Title.subscriptions titleModel)
+        Title _ ->
+            Sub.map TitleMsg Title.subscriptions
 
         _ ->
             Sub.none

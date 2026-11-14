@@ -23,12 +23,6 @@ import Svg exposing (Svg)
 import Utils.Element as Element
 
 
-type alias Icon msg =
-    { el : Element msg
-    , svg : Svg msg
-    }
-
-
 
 -- Options
 

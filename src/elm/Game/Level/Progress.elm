@@ -25,7 +25,7 @@ import Game.Board.Scores as Score
 import Game.Board.Tile as Tile exposing (Tile)
 import Game.Config.Level as Level
 import Game.Config.World as Worlds
-import Game.Level.Tile as Tile exposing (TargetScore(..))
+import Game.Level.Tile as Tile
 import Ports.Cache as Cache
 import Seed exposing (Seed)
 import Utils.Dict as Dict
@@ -311,8 +311,7 @@ getScoreFor =
 
 resourcesInLevels : Seed -> List Level.Level -> List Tile
 resourcesInLevels worldSeedType =
-    List.map tileSettings
-        >> List.concat
+    List.concatMap tileSettings
         >> List.filter Score.collectible
         >> List.map .tileType
         >> List.filter (secondaryResource worldSeedType)
@@ -325,8 +324,7 @@ scoresAtLevel worlds level =
         |> Level.idsForWorld worlds
         |> Maybe.withDefault []
         |> List.filter (Level.isCompleted level)
-        |> List.map (Level.getLevel worlds >> Maybe.map tileSettings >> Maybe.withDefault [])
-        |> List.concat
+        |> List.concatMap (Level.getLevel worlds >> Maybe.map tileSettings >> Maybe.withDefault [])
         |> totalScoresDict
         |> combineWithEmptyScores worlds level
 
@@ -351,8 +349,7 @@ targetWorldScores worlds =
 
 scoresForWorld : List Level.Level -> Dict String Int
 scoresForWorld =
-    List.map tileSettings
-        >> List.concat
+    List.concatMap tileSettings
         >> totalScoresDict
 
 
@@ -375,7 +372,7 @@ secondaryResource : Seed -> Tile -> Bool
 secondaryResource worldSeedType tileType =
     case Tile.seedType tileType of
         Just seed ->
-            not (worldSeedType == seed)
+            worldSeedType /= seed
 
         Nothing ->
             True

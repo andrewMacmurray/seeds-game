@@ -55,8 +55,7 @@ fallingTiles : Board -> List Move
 fallingTiles =
     Board.filterBlocks Block.isFalling
         >> Board.groupBoardByColumn
-        >> List.map (List.sortBy Move.y)
-        >> List.concat
+        >> List.concatMap (List.sortBy Move.y)
 
 
 temporaryMarkFalling : Board -> Coord -> Block -> Block
@@ -76,4 +75,5 @@ shouldMarkFalling board c2 =
     in
     board
         |> Board.filter shouldFall
-        |> (not << Board.isEmpty)
+        |> Board.isEmpty
+        |> not

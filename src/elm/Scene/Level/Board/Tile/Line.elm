@@ -6,7 +6,7 @@ module Scene.Level.Board.Tile.Line exposing
 
 import Element exposing (Color)
 import Game.Board.Move as Move exposing (Move)
-import Game.Board.Tile as Tile exposing (State(..), Tile(..))
+import Game.Board.Tile as Tile exposing (Tile(..))
 import Html exposing (Html, div)
 import Scene.Level.Board.Tile.Position as Position
 import Scene.Level.Board.Tile.Scale as Scale

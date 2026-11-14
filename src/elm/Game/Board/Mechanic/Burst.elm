@@ -68,8 +68,7 @@ addActiveTiles boardSize board =
 
         burstAreaCoordinates =
             burstCoords
-                |> List.map (Coord.surrounding boardSize radius)
-                |> List.concat
+                |> List.concatMap (Coord.surrounding boardSize radius)
 
         withinBurstArea move =
             List.member (Move.coord move) burstAreaCoordinates

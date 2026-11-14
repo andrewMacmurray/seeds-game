@@ -30,7 +30,7 @@ import Game.Board.Move as Move exposing (Move)
 import Game.Board.Move.Move as Move
 import Game.Board.Scores as Scores exposing (Scores)
 import Game.Board.Shift as Board
-import Game.Board.Tile exposing (State(..), Tile(..))
+import Game.Board.Tile exposing (Tile(..))
 import Game.Board.Wall as Wall
 import Game.Config.Level as Level
 import Game.Level.Tile as Tile

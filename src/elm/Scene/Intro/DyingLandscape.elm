@@ -1,7 +1,7 @@
 module Scene.Intro.DyingLandscape exposing
-    ( Environment(..)
+    ( Environment
     , State
-    , Visibility(..)
+    , Visibility
     , dead
     , hidden
     , leaving

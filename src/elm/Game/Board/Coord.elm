@@ -36,7 +36,7 @@ type alias X =
 
 productXY : List X -> List Y -> List Coord
 productXY xs =
-    List.map (\y_ -> List.map (\x_ -> fromXY x_ y_) xs) >> List.concat
+    List.concatMap (\y_ -> List.map (\x_ -> fromXY x_ y_) xs)
 
 
 fromXY : X -> Y -> Coord

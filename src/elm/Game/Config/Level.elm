@@ -242,7 +242,7 @@ getLevels : Worlds -> Id -> Maybe (List Level)
 getLevels worlds_ id =
     worlds_
         |> getWorld_ id
-        |> Maybe.map (unboxLevels_ >> Dict.toList >> List.map Tuple.second)
+        |> Maybe.map (unboxLevels_ >> Dict.values)
 
 
 idsForWorld : Worlds -> Id -> Maybe (List Id)
@@ -364,8 +364,7 @@ worldWithLevels ( worldIndex, world_ ) =
 levelKeys : Int -> Levels -> List Id
 levelKeys worldIndex levels =
     levels
-        |> Dict.toList
-        |> List.map Tuple.first
+        |> Dict.keys
         |> List.map (build_ worldIndex)
 
 

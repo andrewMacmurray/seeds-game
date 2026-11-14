@@ -121,8 +121,8 @@ update msg model =
 -- Subscriptions
 
 
-subscriptions : Model -> Sub Msg
-subscriptions _ =
+subscriptions : Sub Msg
+subscriptions =
     Audio.onIntroStarted IntroMusicPlaying
 
 
