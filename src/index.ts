@@ -1,4 +1,3 @@
-import "pepjs";
 import * as Cheats from "./ts/cheats";
 import { Elm } from "./elm/Main.elm";
 import * as Cache from "./ts/cache";
